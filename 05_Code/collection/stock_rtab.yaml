@@ -1,0 +1,19 @@
+# RTAB-Map for drive.sh SLAM=rtab (stock bot): wheel odom (TF odom->base_link) as the motion guess, ICP on the RPLidar /scan.
+# = rtabmap's own turtlebot3 2D-scan demo settings (replay_1124/stock/rtab_e.yaml). 11-24 return-to-X replays, 15 drives:
+# beat slam_toolbox on 8 (e.g. run6_nov6 3.9 vs 11.0 cm), lost on mapping_run3/4_nov13 (42-46 vs 11-12 cm). Variants with
+# m30_rtab.yaml's ICP settings did worse (50-170 cm).
+rtabmap:
+  ros__parameters:
+    frame_id: base_link
+    odom_frame_id: odom
+    map_frame_id: map
+    subscribe_depth: false
+    subscribe_rgb: false
+    subscribe_scan: true
+    approx_sync: false
+    wait_for_transform: 0.3
+    Reg/Strategy: "1"
+    Reg/Force3DoF: "true"
+    RGBD/NeighborLinkRefining: "true"
+    Grid/RangeMin: "0.2"
+    Optimizer/GravitySigma: "0"

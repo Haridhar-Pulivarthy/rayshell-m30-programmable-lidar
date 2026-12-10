@@ -1,0 +1,7 @@
+"Long route, ~54 m","RPLiDAR (stock), 5 runs","Lumotive M30, 2 runs"
+"Return to start, SLAM (cm)",4.4 (2.2–5.8),3.6 (2.2–5.0)
+"Return to start, wheel odometry only (cm)",26.1 (20.9–30.7),31.9 (28.8–35.0)
+"Map error vs tape, mean of 2 walls (cm)",13.7 (12.3–15.6),24.4 (23.5–25.3) *
+"Valid returns, front ±57° (%)",80.3 (80.0–80.4),95.8 (95.8–95.9)
+Scan rate (Hz),8.1 (8.1–8.1),8.1 mean (9.0 nominal)
+SLAM,slam_toolbox (2D),RTAB-Map (3D cloud)

@@ -1,0 +1,6 @@
+run,room_width_D_cm,vs_tape_cm,room_length_E_cm,side_wall_angle_deg,note
+m30_20261120_1456,927.4,-5.8,843.3,3.21,
+m30_20261120_1551,930.1,-3.1,843.2,3.41,
+m30_20261120_1601,931.6,-1.6,844.4,4.02,
+m30_20261120_1547,,,,,route incomplete (robot stopped two thirds of the way round)
+m30_20261120_1555,,,,,far right wall could not be fitted

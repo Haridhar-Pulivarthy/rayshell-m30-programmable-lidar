@@ -1,0 +1,13 @@
+# Analysis scripts (Python 3.10+). No ROS installation is needed.
+rosbags
+numpy
+scipy
+matplotlib
+
+# Optional: 3D map stills and video (analysis/figs/render3d.py)
+# imageio
+# imageio-ffmpeg
+
+# Optional: m30_drift.py only
+# kiss-icp
+# polyscope

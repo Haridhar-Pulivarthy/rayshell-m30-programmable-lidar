@@ -1,0 +1,5 @@
+run,config,frames,time_share_pct,pts_per_frame,pct_beyond_3m,pct_beyond_6m,far_pts_per_frame_beyond_6m
+d2_map_A1c,DEFAULT (power-on),2895,100.0,47630,27.17,6.49,3091
+d2_map_D1b,DEFAULT (power-on),153,4.9,44635,22.3,7.1,3169
+d2_map_D1b,D_FAR,774,25.0,11458,27.78,10.22,1171
+d2_map_D1b,D_NEAR,2174,70.1,11990,25.46,4.74,568

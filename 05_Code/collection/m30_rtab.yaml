@@ -1,0 +1,54 @@
+# RTAB-Map for drive_m30.sh: wheel odom (TF odom->base_link) as the motion guess, ICP on the Pi's 10 cm voxel cloud
+# (/m30/cloud) refines each step and closes loops by proximity. No camera: the bags have no depth.
+# 11-24 replays (downsampled cloud, return-to-X error): 11-17 floor 92 m 7.2 cm (odom 50, slam_toolbox 200),
+# proper-1 6.5 cm (odom 7.4), mapping_run2 33.5 cm (odom 7.6). Rejected the same day:
+#   NeighborLinkRefining false (odom-only between nodes): floor 165 cm.
+#   Icp/CorrespondenceRatio 0.5 + RGBD/OptimizeMaxError 1.0: proper-1 95 cm, run2 232 cm.
+rtabmap:
+  ros__parameters:
+    frame_id: base_link
+    odom_frame_id: odom          # wheel odometry from TF is the motion source
+    map_frame_id: map
+    subscribe_depth: false
+    subscribe_rgb: false
+    subscribe_scan_cloud: true
+    approx_sync: false
+    use_sim_time: false
+    publish_tf: true
+    topic_queue_size: 10
+    sync_queue_size: 10
+    wait_for_transform: 0.3
+    Rtabmap/DetectionRate: "2"
+    RGBD/LinearUpdate: "0.10"
+    RGBD/AngularUpdate: "0.10"
+    RGBD/NeighborLinkRefining: "true"   # ICP refines each odom step
+    RGBD/ProximityBySpace: "true"       # lidar-only loop closure: revisit by position
+    RGBD/ProximityPathMaxNeighbors: "10"
+    RGBD/ProximityMaxGraphDepth: "0"
+    RGBD/OptimizeMaxError: "3.0"
+    # odom as the ICP guess for proximity closures. Return-to-X replays (11-24, cm, false -> true): mapping3 24.6 -> 5.8
+    # (its end->start closure was never made), run2_nov23 47.7 -> 2.2, proper-1 6.0 -> 7.0, floor_1117 5.4 -> 6.4.
+    # Icp/CorrespondenceRatio 0.1 instead: mapping3 3.9 but run2 40.0.
+    RGBD/ProximityOdomGuess: "true"
+    Reg/Strategy: "1"
+    Reg/Force3DoF: "true"
+    Mem/NotLinkedNodesKept: "false"
+    Mem/LaserScanVoxelSize: "0.1"
+    Mem/LaserScanNormalK: "20"
+    Icp/VoxelSize: "0.1"
+    Icp/PointToPlane: "true"
+    Icp/PointToPlaneK: "20"
+    Icp/MaxCorrespondenceDistance: "0.3"
+    Icp/Iterations: "30"
+    Icp/MaxTranslation: "1.0"
+    Icp/CorrespondenceRatio: "0.2"
+    Icp/RangeMax: "10"
+    Grid/Sensor: "0"
+    Grid/RangeMax: "10"
+    Grid/3D: "false"
+    Grid/MaxGroundHeight: "0.10"
+    Grid/MaxObstacleHeight: "1.5"
+    Grid/NormalsSegmentation: "false"
+    # clears cells the M30 sees through. proper-1 replay (11-24): waypoints within the robot's 19 cm radius of an "obstacle"
+    # 24/46 -> 5/46, median clearance 0.18 -> 0.40 m; return-to-X 5.7 cm (6.5 without). Grid only: poses unaffected.
+    Grid/RayTracing: "true"

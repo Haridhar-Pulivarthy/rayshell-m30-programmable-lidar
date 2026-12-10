@@ -1,0 +1,7 @@
+run,cfg,stop_m,off_target_cm,switch_true_m,err_cm_last_15cm,err_cm_2to3m
+d4_stop_A1b,A,0.805,10.5,,-12.6,-2.3
+d4_stop_A2,A,0.785,8.5,,-17.2,-2.1
+d4_stop_A3,A,0.795,9.5,,-18.5,-2.2
+d4_stop_D1,D,0.72,2.0,2.42,-6.3,-2.8
+d4_stop_D2,D,0.72,2.0,2.37,-7.0,-3.3
+d4_stop_D3,D,0.73,3.0,2.32,-8.2,-4.5

@@ -1,0 +1,24 @@
+# DS4 paired to the laptop (fallback when the Pi's Bluetooth fails, 10-24). Same feel as the robot's own
+# turtlebot4_controller.config.yaml (L1 enable, R1 turbo, left stick, 0.2 m/s), but in the SDL button
+# numbering of the laptop's `joy` package: L1 = 9, R1 = 10. Reads /joy_laptop so the Pi's teleop never sees it.
+joy_laptop:
+  ros__parameters:
+    deadzone: 0.05
+    autorepeat_rate: 20.0
+teleop_laptop:
+  ros__parameters:
+    axis_linear:
+      x: 1
+    scale_linear:
+      x: 0.2
+    scale_linear_turbo:
+      x: 0.5
+    axis_angular:
+      yaw: 0
+    scale_angular:
+      yaw: 0.5
+    scale_angular_turbo:
+      yaw: 1.9
+    enable_button: 9
+    enable_turbo_button: 10
+    publish_stamped_twist: true
